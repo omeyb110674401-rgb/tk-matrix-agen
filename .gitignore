@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment secrets (CRITICAL: never commit real keys)
+.env
+
+# IDE
+.vscode/
+.trae/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temp / backup / runtime data
+tmp/
+tmp_pkg/
+_pkg/
+temp/
+backup/
+data/
+*.pid
+*.tmp
+
+# Media output (large files)
+media/
+
+# Internal notes & meetings
+memory/
+meetings/
+development/
+research/
+temp-scripts/
+
+# Archive
+archive/
+
+# Aliyun-specific
+.aliyun/
+
+# Project management files (not code)
+dev-schedule.md
+code-review-report.md
+
+# Large binary files
+*.apk
+*.zip
+*.png
+*.jpg

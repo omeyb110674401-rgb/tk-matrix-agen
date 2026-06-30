@@ -1,0 +1,85 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQ…026}
+      MYSQL_DATABASE: tk_matrix
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init_db_full.sql:/docker-entrypoint-initdb.d/01_init.sql
+    ports:
+      - "3306:3306"
+    networks:
+      - tk-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tk-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "3099:3099"
+    env_file:
+      - .env
+    environment:
+      - CLOUD_PLATFORM=${CLOUD_PLATFORM:-chinac}
+      - CHINAC_ACCESS_KEY_ID=${CHINAC_ACCESS_KEY_ID}
+      - CHINAC_ACCESS_KEY_SECRET=${CHIN…RET}
+      - CHINAC_REGION=${CHINAC_REGION:-cn-hk-cloudphone-4}
+      - CHINAC_IMAGE_ID=${CHINAC_IMAGE_ID}
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=${MYSQ…026}
+      - MYSQL_DATABASE=tk_matrix
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDI…D:-}
+      - CONTENT_MODE=${CONTENT_MODE:-video}
+      - DEEPSEEK_API_KEY=${DEEP…Y:-}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      - XIAOMA_API_KEY=${XIAO…Y:-}
+      - XIAOMA_BASE_URL=${XIAOMA_BASE_URL:-https://xiaoma.best/v1}
+      - KLING_ACCESS_KEY=${KLIN…Y:-}
+      - KLING_SECRET_KEY=${KLIN…Y:-}
+      - ELEVENLABS_API_KEY=${ELEV…Y:-}
+      - TIKHUB_API_KEY=${TIKH…Y:-}
+      - TIKHUB_BASE_URL=${TIKHUB_BASE_URL:-}
+      - DASHBOARD_PORT=3099
+      - MAX_DEVICE_CONCURRENCY=${MAX_DEVICE_CONCURRENCY:-5}
+      - HEARTBEAT_INTERVAL_MS=${HEARTBEAT_INTERVAL_MS:-30000}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    networks:
+      - tk-network
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  tk-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  redis_data:

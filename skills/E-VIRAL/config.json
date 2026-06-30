@@ -1,0 +1,34 @@
+{
+  "id": "E-VIRAL",
+  "name": "裂变助推",
+  "nameId": "Viral Growth Booster",
+  "category": "challenge",
+  "description": "病毒式传播内容：挑战、tag、duet、stitch等裂变玩法",
+  "accountType": "both",
+  "durationRange": [
+    10,
+    30
+  ],
+  "needsFace": true,
+  "needsProduct": false,
+  "difficulty": 1,
+  "tags": [
+    "裂变",
+    "挑战",
+    "病毒",
+    "互动",
+    "tag"
+  ],
+  "enabled": true,
+  "contentType": "短视频",
+  "model": "claude-opus-4-7-latest",
+  "publishTimes": [
+    "12:00",
+    "18:00",
+    "20:30"
+  ],
+  "brandType": [
+    "A",
+    "B"
+  ]
+}
